@@ -1,0 +1,27 @@
+.root {
+    -fx-background-color: #f4f6f9;
+    -fx-font-family: "Segoe UI", "Arial";
+}
+
+.stat-card {
+    -fx-padding: 20;
+    -fx-background-radius: 10;
+    -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.1), 10, 0, 0, 5);
+}
+
+.card-blue { -fx-background-color: linear-gradient(to right, #2193b0, #6dd5ed); }
+.card-red { -fx-background-color: linear-gradient(to right, #ee0979, #ff6a00); }
+.card-green { -fx-background-color: linear-gradient(to right, #11998e, #38ef7d); }
+
+.card-title {
+    -fx-text-fill: white;
+    -fx-font-size: 14px;
+    -fx-font-weight: bold;
+}
+
+.card-value {
+    -fx-text-fill: white;
+    -fx-font-size: 22px;
+    -fx-font-weight: bold;
+    -fx-padding: 10 0 0 0;
+}

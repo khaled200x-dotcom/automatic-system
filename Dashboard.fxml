@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.chart.BarChart?>
+<?import javafx.scene.chart.CategoryAxis?>
+<?import javafx.scene.chart.NumberAxis?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+
+<AnchorPane prefHeight="700.0" prefWidth="1000.0" stylesheets="@../views/main_style.css" xmlns="http://javafx.com" xmlns:fx="http://javafx.com" fx:controller="com.spareparts.controllers.DashboardController">
+   <children>
+      <HBox layoutX="20.0" layoutY="20.0" spacing="20.0" AnchorPane.leftAnchor="20.0" AnchorPane.rightAnchor="20.0">
+         <children>
+            <VBox prefWidth="250.0" styleClass="stat-card, card-blue">
+               <children>
+                  <Label styleClass="card-title" text="مبيعات اليوم" />
+                  <Label fx:id="txtTodaySales" styleClass="card-value" text="0.00 د.ج" />
+               </children>
+            </VBox>
+            
+            <VBox prefWidth="250.0" styleClass="stat-card, card-red">
+               <children>
+                  <Label styleClass="card-title" text="إجمالي الديون المعلقة" />
+                  <Label fx:id="txtTotalDebts" styleClass="card-value" text="0.00 د.ج" />
+               </children>
+            </VBox>
+            
+            <VBox prefWidth="250.0" styleClass="stat-card, card-green">
+               <children>
+                  <Label styleClass="card-title" text="الزكاة المستحقة تقديرياً" />
+                  <Label fx:id="txtZakatEstimate" styleClass="card-value" text="0.00 د.ج" />
+               </children>
+            </VBox>
+         </children>
+      </HBox>
+
+      <HBox layoutX="20.0" layoutY="160.0" spacing="20.0" AnchorPane.leftAnchor="20.0">
+         <children>
+            <Button fx:id="btnOpenSales" onAction="#openSalesWindow" style="-fx-background-color: #ff6a00; -fx-font-size: 14px; -fx-font-weight: bold; -fx-text-fill: white; -fx-padding: 10 20 10 20; -fx-background-radius: 5; -fx-cursor: hand;" text="شاشة المبيعات والفواتير 🛒" />
+            <Button fx:id="btnExportExcel" styleClass="btn-excel, btn-export" text="تصدير المخزن إلى Excel 📤" />
+            <Button fx:id="btnImportExcel" styleClass="btn-excel, btn-import" text="استيراد منتجات من Excel 📥" />
+         </children>
+      </HBox>
+
+      <BarChart fx:id="salesChart" layoutX="20.0" layoutY="230.0" prefHeight="420.0" prefWidth="960.0" title="مخطط المبيعات الأسبوعي" AnchorPane.bottomAnchor="20.0" AnchorPane.leftAnchor="20.0" AnchorPane.rightAnchor="20.0" AnchorPane.topAnchor="230.0">
+        <xAxis>
+          <CategoryAxis label="الأيام" />
+        </xAxis>
+        <yAxis>
+          <NumberAxis label="المبيعات" />
+        </yAxis>
+      </BarChart>
+   </children>
+</AnchorPane>

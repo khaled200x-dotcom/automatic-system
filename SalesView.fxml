@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+
+<AnchorPane prefHeight="650.0" prefWidth="950.0" stylesheets="@../views/main_style.css" xmlns="http://javafx.com" xmlns:fx="http://javafx.com" fx:controller="com.spareparts.controllers.SalesController">
+   <children>
+      <HBox layoutX="20.0" layoutY="20.0" spacing="15.0" AnchorPane.leftAnchor="20.0" AnchorPane.rightAnchor="20.0">
+         <children>
+            <Button fx:id="btnBack" onAction="#handleBackToDashboard" style="-fx-background-color: #7f8c8d; -fx-text-fill: white; -fx-font-weight: bold; -fx-cursor: hand;" text="⬅ رجوع للرئيسية" prefHeight="35.0" />
+            <TextField fx:id="searchField" prefHeight="35.0" prefWidth="300.0" promptText="ابحث برقم القطعة (OEM) أو اسم السلعة..." />
+            <TextField fx:id="qtyField" prefHeight="35.0" prefWidth="100.0" promptText="الكمية" text="1" />
+            <Button fx:id="btnAddToInvoice" prefHeight="35.0" styleClass="btn-excel, btn-import" text="إضافة للفاتورة ➕" />
+         </children>
+      </HBox>
+
+      <TableView fx:id="invoiceTable" layoutX="20.0" layoutY="80.0" prefHeight="400.0" prefWidth="910.0" AnchorPane.bottomAnchor="150.0" AnchorPane.leftAnchor="20.0" AnchorPane.rightAnchor="20.0" AnchorPane.topAnchor="80.0">
+        <columns>
+          <TableColumn fx:id="colOem" prefWidth="150.0" text="رقم القطعة OEM" />
+                <!-- جدول عرض المواد المضافة للفاتورة الحالية -->
+      <TableView fx:id="invoiceTable" layoutX="20.0" layoutY="80.0" prefHeight="400.0" prefWidth="910.0" AnchorPane.bottomAnchor="150.0" AnchorPane.leftAnchor="20.0" AnchorPane.rightAnchor="20.0" AnchorPane.topAnchor="80.0">
+        <columns>
+          <TableColumn fx:id="colOem" prefWidth="130.0" text="رقم القطعة OEM" />
+          <TableColumn fx:id="colName" prefWidth="220.0" text="اسم قطعة الغيار" />
+          
+          <!-- العمود الجديد لإظهار المخزون المتوفر في خانة البيع -->
+          <TableColumn fx:id="colStock" prefWidth="110.0" text="المخزون المتاح" />
+          
+          <TableColumn fx:id="colPrice" prefWidth="120.0" text="سعر الوحدة" />
+          <TableColumn fx:id="colQty" prefWidth="100.0" text="الكمية المطلوبة" />
+          <TableColumn fx:id="colTotal" prefWidth="130.0" text="الإجمالي" />
+        </columns>
+      </TableView>
+
+          <TableColumn fx:id="colName" prefWidth="250.0" text="اسم قطعة الغيار" />
+          <TableColumn fx:id="colPrice" prefWidth="120.0" text="سعر الوحدة" />
+          <TableColumn fx:id="colQty" prefWidth="100.0" text="الكمية" />
+          <TableColumn fx:id="colTotal" prefWidth="150.0" text="الإجمالي" />
+        </columns>
+      </TableView>
+
+      <HBox layoutX="20.0" layoutY="515.0" spacing="30.0" AnchorPane.bottomAnchor="30.0" AnchorPane.rightAnchor="20.0">
+         <children>
+            <VBox spacing="5.0">
+               <children>
+                  <Label text="إجمالي الفاتورة الحالي:" style="-fx-font-size: 14px; -fx-font-weight: bold;" />
+                  <Label fx:id="lblTotalAmount" text="0.00 د.ج" style="-fx-font-size: 24px; -fx-font-weight: bold; -fx-text-fill: #ee0979;" />
+               </children>
+            </VBox>
+            <Button fx:id="btnPayCash" prefHeight="50.0" prefWidth="160.0" styleClass="btn-excel, btn-import" text="دفع نقدي وطباعة 💵" />
+            <Button fx:id="btnPayCredit" prefHeight="50.0" prefWidth="160.0" styleClass="btn-excel, btn-export" text="تسجيل كـ دين (آجل) 📝" />
+         </children>
+      </HBox>
+   </children>
+</AnchorPane>
